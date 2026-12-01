@@ -1300,6 +1300,20 @@ async function verifyNextShell(baseUrl) {
   assert.equal(manifestPayload.display, 'standalone')
   assert(manifestPayload.icons.some(({ src }) => src === '/pwa-512.png'))
 
+  const assetUrl = new URL('/favicon.svg', baseUrl)
+  const protectedAsset = await rawHttpGet(assetUrl, { host: 'ledger.example.com' })
+  assert.equal(protectedAsset.status, 503)
+  assert.equal(JSON.parse(protectedAsset.body).error.code, 'ACCESS_CONFIG_MISSING')
+  assert.match(protectedAsset.headers['cache-control'] ?? '', /private.*no-store/)
+
+  const localAsset = await fetch(assetUrl)
+  assert.equal(localAsset.status, 200)
+  assert.match(localAsset.headers.get('content-type') ?? '', /^image\/svg\+xml/)
+  assert.equal(localAsset.headers.get('x-frame-options'), 'DENY')
+
+  const missingAsset = await fetch(new URL('/missing-public-asset.svg', baseUrl))
+  assert.equal(missingAsset.status, 404)
+
   const serviceWorker = await fetch(`${baseUrl}/sw.js`)
   assert.equal(serviceWorker.status, 200)
   assert.match(serviceWorker.headers.get('cache-control') ?? '', /no-cache.*no-store/)
