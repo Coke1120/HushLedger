@@ -6224,7 +6224,7 @@ async function verifyWorkerApi() {
     search: 'edited integration test',
   })
   assert.equal(filteredCsvExport.response.status, 200)
-  assert.match(filteredCsvExport.payload, /2026-\d{2}-\d{2},expense,-4\.56,HKD/)
+  assert.match(filteredCsvExport.payload, new RegExp(`${today},expense,-4\\.56,HKD`))
   assert.match(filteredCsvExport.payload, /"edited integration test"/)
   assert.match(filteredCsvExport.payload, /,Uncleared,/)
 
