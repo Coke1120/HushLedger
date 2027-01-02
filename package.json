@@ -55,8 +55,8 @@
   },
   "dependencies": {
     "jose": "^6.3.1",
-    "lucide-react": "^1.86.0",
-    "next": "^16.4.6",
+    "lucide-react": "^1.97.0",
+    "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "server-only": "^0.0.1",
@@ -66,14 +66,14 @@
     "@cloudflare/workers-types": "^5.20261214.1",
     "@opennextjs/cloudflare": "^1.21.0",
     "@types/node": "^26.6.12",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "eslint": "^10.17.0",
     "eslint-config-next": "^16.5.2",
     "oxlint": "^1.97.0",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.18",
     "typescript": "~6.0.3",
-    "wrangler": "^4.157.0"
+    "wrangler": "^4.177.0"
   },
   "overrides": {
     "@node-minify/core": {
