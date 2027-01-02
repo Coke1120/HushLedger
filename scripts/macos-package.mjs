@@ -52,12 +52,12 @@ export function sha256(file) {
 // file/prefix pairs when checking that home; checkout and staging roots still
 // apply to every byte, and other paths in these files remain prohibited.
 const publishedBuildPaths = new Map([
-  ['Contents/Resources/server/node_modules/@img/sharp-libvips-darwin-arm64/lib/libvips-cpp.8.18.7.dylib',
-    '/Users/runner/work/sharp-libvips/sharp-libvips/'],
   ['Contents/Resources/server/node_modules/fsevents/fsevents.node',
     '/Users/runner/work/fsevents/fsevents/'],
   ['Contents/Resources/server/node_modules/miniflare/dist/src/index.js',
     '/Users/runner/work/workers-sdk/workers-sdk/packages/miniflare/'],
+  ['Contents/Resources/server/node_modules/miniflare/node_modules/@img/sharp-libvips-darwin-arm64/lib/libvips-cpp.8.18.7.dylib',
+    '/Users/runner/work/sharp-libvips/sharp-libvips/'],
   ['Contents/Resources/server/node_modules/wrangler/wrangler-dist/cli.js',
     '/Users/runner/work/workers-sdk/workers-sdk/packages/wrangler/'],
 ])

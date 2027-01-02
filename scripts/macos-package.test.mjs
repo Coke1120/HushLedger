@@ -41,9 +41,9 @@ test('public npm build metadata cannot hide private or checkout paths on a CI ru
   const root = mkdtempSync(join(tmpdir(), 'hushledger-ci-path-audit-'))
   t.after(() => rmSync(root, { recursive: true, force: true }))
   const fixtures = [
-    ['@img/sharp-libvips-darwin-arm64/lib/libvips-cpp.8.18.7.dylib', '/Users/runner/work/sharp-libvips/sharp-libvips/target'],
     ['fsevents/fsevents.node', '/Users/runner/work/fsevents/fsevents/build/../src/'],
     ['miniflare/dist/src/index.js', '/Users/runner/work/workers-sdk/workers-sdk/packages/miniflare/src/workers/cache/cache.worker.ts'],
+    ['miniflare/node_modules/@img/sharp-libvips-darwin-arm64/lib/libvips-cpp.8.18.7.dylib', '/Users/runner/work/sharp-libvips/sharp-libvips/target'],
     ['wrangler/wrangler-dist/cli.js', '/Users/runner/work/workers-sdk/workers-sdk/packages/wrangler/templates/startDevWorker/ProxyWorker.ts'],
   ]
   for (const [file, published] of fixtures) {
